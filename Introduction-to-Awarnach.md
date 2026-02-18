@@ -1,0 +1,57 @@
+# Motivation for Clusters
+Imagine that you need to run a program, but it takes a very long time to run. Worse off, every time you run it, your computer gets very slow. This probably means your computer is running out of resources; namely, RAM for temporary storage of information that is important for programs that are running, and CPU cores that receive and execute instructions from information stored in the RAM. When these resources are used up, your programs start getting in each other's way.
+
+Instructions from one program might not be able to access a CPU core to be executed immediately when it is needed because all the cores are busy processing something else, or important information might not be able to fit on the RAM, and gets moved to slower-access storage, meaning it takes longer for information to reach a CPU core. 
+
+The problem is clear. You need more computational resources to run this program. Imagine if you could somehow plug your struggling 4-core 16GB RAM computer into your friend's old 2-core 4GB RAM laptop, and suddenly have 6 cores and 20GB RAM at your disposal! 
+
+Now imagine this idea with bigger computers, and more of them. This is the motivation behind a computer cluster, and Awarnach is a computer cluster.
+
+# How it Works
+When we connect to Awarnach, we are connecting to a "head node". A computer which handles user activity on the cluster. It is through the head node that we can send instructions through a network traffic controller, to instruct the compute nodes.
+
+The storage is shared between the head node and the compute nodes, meaning the compute nodes and head nodes will have access to the same files in the same locations.
+
+![clusterdiagram](https://github.com/user-attachments/assets/c640e6fb-48c0-43a4-b706-6360111e73c9)
+
+
+# Awarnach Specs
+Awarnach has a Sun Fire X40z master node (two dual core Opteron 2.0GHz 870 CPUs and 16GB of RAM). Currently there there are 20 compute nodes, 19 with dual core Opteron 270 CPUs (2.2GHz), 4GB of RAM, and two fast, hardware mirrored 73GB disks and one “super node” with four 12-core 6348 CPUs and 256 GB of Ram. So, there are a total of 19*2*2 + 1*12*4 = 124 cores.
+
+Storage space is NFS mounted from our storage server: an Asus RS300-E7-PS4 1U Server with an E3-1230V2 Xeon CPU, four Intel 60GB SSD (520 Series) and an LSI 9205-8e SAS controller connecting to a Supermicro SC847E16-RJB0D1 JBOD containing 10 WD30EFRX 2TB Hard Drives in a ZFS raidz3 pool.
+Storage Space, NFS and AMD
+
+Each user's home directory is located on the storage server and nfs-mounted from the nodes.
+
+
+
+# Connecting to Awarnach
+Awarnach is hosted at ```awarnach.mathstat.dal.ca```. This looks like a website address, but it is not.
+
+Unlike a website, we access Awarnach over the internet using SSH (Secure Shell) protocol. Awarnach listens for remote connections coming through the default SSH port, which is port 22. You can think of a port as a sort of doorway to a building. People entering the building are expected to come through the front lobby door. The fire exists are one-way, and the back door is reserved for loading/unloading. If you try to enter through the back door, you will be denied entry, so if you want to enter the building, you need to use the correct door. 
+
+### SSH
+To connect, you will need a username. With that, you can open your terminal and connect with the command: 
+```
+ssh <username>@awarnach.mathstat.dal.ca
+```
+Should you encounter any problems, the flag ```-p``` followed by a number can be used to specify which port to connect at. This might resolve your problems.
+```
+ssh -p 22 <username>@awarnach.mathstat.dal.ca
+```
+If this is your first time connecting to Awarnach, or any server, you are likely to get a prompt along the lines of "The authenticity of the host can't be established. Are you sure you want to connect? (Yes/No)" and the answer is "Yes".
+
+This is a typical prompt any time you connect to a new server for the first time on your machine. Because your system has not connected to this server before, it cannot verify that it the connection is being made with the server you requested and isn't being redirected. It will not show again once your system recognizes the server, unless the server is reconfigured, or somebody manages to redirect your connection.
+
+### Password
+You will then be prompted for a password. The command line might not give any indication that you are typing when entering your password, this is normal.
+
+If you plan to use Awarnach with any regularity you would do well to [set up an ssh key][URL].
+
+### First login
+You are now logged in at a head node. The command ```pwd``` will return the path to your home folder on the head node. If this is you first time, it is recommended to set up your own password using the command ```passwd```
+
+To navigate the server you will need to familiarize yourself with UNIX. If this is new to you, see [UNIX 1: Basic Intro][URL] for a starting point. 
+
+### Logging out
+You can logout with ```logout```, or by simply closing the terminal. Your connection will be terminated after some length of inactivity.
