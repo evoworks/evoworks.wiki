@@ -92,7 +92,7 @@ Your computer's available CPU resources, RAM, etc, and the software you've insta
 ## What is Conda
 Conda is an "environment manager". It creates, modifies, exports, and imports software-implemented representations of separately isolated environments ("virtual environments").
 
-## Why do we need an environment manager
+## Why do we want an environment manager
 Programs can have version-sensitive dependencies, might require detailed configuration to get working in a particular way, or might have compatibility issues with other programs.
 
 Conda allows us to install and configure our software, and its dependencies, in an isolated environment that can be exported for reproducibility. This way, we can ensure that our software will have the intended dependencies and library versions available, will be correctly configured, and will behave consistently without causing dependency conflicts with other software on different machines. 
