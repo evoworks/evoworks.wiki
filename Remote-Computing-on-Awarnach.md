@@ -16,6 +16,12 @@ Cluster offer many solutions for computational needs.
 4) Clusters are typically stable. They run reliably 24/7, so are suitable for processing long jobs.
 5) Clusters have built-in redundancies to mitigate the likelihood of data loss or disruption in the event of a hardware failure.
 
+However, there are some trade-offs.
+
+1) Clusters are shared resources, so you should be mindful of your job requirements and considerate to others who share access to the cluster.
+2) For security reasons, clusters typically do not allow users to access the open internet from the cluster.
+3) Clusters are often not intended to run Graphical User Interfaces (GUIs), so users must be comfortable with the UNIX command line.
+
 ## How it Works
 When we connect to Awarnach, we are connecting to a "head node". A computer which handles user activity on the cluster. It is through the head node that we can send instructions through a network traffic controller, to instruct the compute nodes.
 
@@ -24,7 +30,7 @@ The storage is shared between the head node and the compute nodes, meaning the c
 ![clusterdiagram](https://github.com/user-attachments/assets/c640e6fb-48c0-43a4-b706-6360111e73c9)
 
 
-## Awarnach Specs
+## Awarnach Specs (OUTDATED)
 Awarnach has a Sun Fire X40z master node (two dual core Opteron 2.0GHz 870 CPUs and 16GB of RAM). Currently there there are 20 compute nodes, 19 with dual core Opteron 270 CPUs (2.2GHz), 4GB of RAM, and two fast, hardware mirrored 73GB disks and one “super node” with four 12-core 6348 CPUs and 256 GB of Ram. So, there are a total of 19*2*2 + 1*12*4 = 124 cores.
 
 Storage space is NFS mounted from our storage server: an Asus RS300-E7-PS4 1U Server with an E3-1230V2 Xeon CPU, four Intel 60GB SSD (520 Series) and an LSI 9205-8e SAS controller connecting to a Supermicro SC847E16-RJB0D1 JBOD containing 10 WD30EFRX 2TB Hard Drives in a ZFS raidz3 pool.
