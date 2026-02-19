@@ -102,4 +102,4 @@ Further, Conda allows us to roll-back changes we make to the environment in case
 ## Using Conda
 Entering ```conda``` into the terminal when logged into Awarnach will bring up a list of commands.
 
-Some basic implementations of Conda will be covered in [Common Tools and Best Practices][URL], but the official user guide is available [here][https://docs.conda.io/projects/conda/en/latest/user-guide/index.html] which also has a  [cheatsheet][https://docs.conda.io/projects/conda/en/latest/user-guide/cheatsheet.html].
+Some basic implementations of Conda will be covered in [Common Tools and Best Practices][URL], but the official user guide is available [here](https://docs.conda.io/projects/conda/en/latest/user-guide/index.html) which also has a  [cheatsheet](https://docs.conda.io/projects/conda/en/latest/user-guide/cheatsheet.html).
