@@ -6,9 +6,9 @@ RAM is required for temporary storage of information that programs need fast acc
 
 When the programs running on a computer need more of these resources than the system has access to, the system will get slow, or in worst cases, programs may start to crash.
 
-This is because instructions from a program might not be able to access a CPU core to be executed in time because all cores are busy, or there is no RAM available to store the required information, meaning it has to be retrieved from slower hard drive memory. This hard drive memory is referred to as "swap memory", and comes from a portion of your hard drive space that is reserved as a "swap partition". 
+This is because instructions from a program might not be able to access a CPU core to be executed in time because all cores are busy processing something else, or there is no RAM available to store the required information, meaning it has to be retrieved from slower hard drive memory. This hard drive memory is referred to as "swap memory", and comes from a portion of your hard drive space that is reserved as a "swap partition". 
 
-Cluster have many advantages.
+Cluster offer many solutions for computational needs.
 
 1) By pooling resources from multiple interconnected systems (nodes), we can access more resources.
 2) Cluster resources can be scaled by adding additional nodes instead of needing to upgrade existing hardware.
