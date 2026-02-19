@@ -40,28 +40,40 @@ Each user's home directory is located on the storage server and nfs-mounted from
 
 
 # SSH Basics
+
+## What is SSH
+SSH (Secure Shell) is a protocol for securely providing services over a network.
+
+It establishes a connection between a client (your computer) and a server (Awarnach). Information is exchanged as "packages" of information which are encrypted end-to-end, meaning they are encrypted before being sent over the network, and decrypted by the receiver after receiving the packet. At no point in the transfer process is the package in a "readable" state while traveling over the network.
+
+Once an SSH connection is established, the client and server can securely establish many connections between each other simultaneously to exchange various forms of data, while benefiting from the end-to-end encryption provided by SSH.
+
+SSH also implements user/client authentication to verify that the connection is being established between the intended client and the intended server, and checks data integrity to ensure that data has not been altered or lost during transfer.
+
 ## Connecting to Awarnach
-Awarnach is hosted at ```awarnach.mathstat.dal.ca```. This looks like a website address, but it is not.
+Awarnach is hosted at ```awarnach.mathstat.dal.ca```. This looks like a web page address, but it is not.
 
-Unlike a website, we access Awarnach over the internet using SSH (Secure Shell) protocol. Awarnach listens for remote connections coming through the default SSH port, which is port 22. You can think of a port as a sort of doorway to a building. People entering the building are expected to come through the front lobby door. The fire exists are one-way, and the back door is reserved for loading/unloading. If you try to enter through the back door, you will be denied entry, so if you want to enter the building, you need to use the correct door. 
+Unlike a website, we access Awarnach over the internet using SSH. Awarnach listens for remote connections coming through the default SSH port, which is port 22. 
 
-### Using SSH
-To connect, you will need a username. With that, you can open your terminal and connect with the command: 
+You can think of a port as a sort of doorway to a building. People entering the building are expected to come through the front lobby door. The fire exists are one-way, and the back door is reserved for loading/unloading. If you try to enter through the back door, you will be denied entry, so if you want to enter the building, you need to arrive at the correct door. 
+
+### Establishing an SSH connection
+To connect, you will need a username. With that, you can open your terminal and connect to Awarnach with the command: 
 ```
 ssh <username>@awarnach.mathstat.dal.ca
 ```
-Should you encounter any problems, the flag ```-p``` followed by a number can be used to specify which port to connect at. This might resolve your problems.
+Should you encounter any problems, the flag ```-p``` followed by a number can be used to specify which port to connect at. If your SSH client is configured to use a different default port, this might resolve your problems.
 ```
 ssh -p 22 <username>@awarnach.mathstat.dal.ca
 ```
-If this is your first time connecting to Awarnach, or any server, you are likely to get a prompt along the lines of "The authenticity of the host can't be established. Are you sure you want to connect? (Yes/No)" and the answer is "Yes".
+If this is your first time connecting to Awarnach, or any server, you are likely to get a prompt along the lines of "The authenticity of the host can't be established. Are you sure you want to connect? (Yes/No)". If you recall, SSH implements client/server authentication. If the client has never 'met' the server, it won't 'recognize' it. Once the client and server meet for the first time, the client will remember the server's identity for future connections.
 
-This is a typical prompt any time you connect to a new server for the first time on your machine. Because your system has not connected to this server before, it cannot verify that it the connection is being made with the server you requested and isn't being redirected. It will not show again once your system recognizes the server, unless the server is reconfigured, or somebody manages to redirect your connection.
+You will want to answer "Yes" to this prompt if it is your first time connecting this client to Awarnach. If this is NOT your first time and you receive this message, you may want to verify that your connection isn't being redirected to an unintended server.
 
 ### Password
 You will then be prompted for a password. The command line might not give any indication that you are typing when entering your password, this is normal.
 
-If you plan to use Awarnach with any regularity you would do well to [set up an ssh key][URL].
+If you plan to use Awarnach with any regularity you would do well to [set up an ssh key][URL] to avoid having to enter a password every time you want to connect.
 
 ### First login
 You are now logged in at a head node. The command ```pwd``` will return the path to your home folder on the head node. If this is you first time, it is recommended to set up your own password using the command ```passwd```
