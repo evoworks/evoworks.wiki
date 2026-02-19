@@ -84,14 +84,17 @@ To navigate the server you will need to familiarize yourself with UNIX. If this 
 You can logout with ```logout```, or by simply closing the terminal. Your connection will be terminated after some length of inactivity.
 
 # Conda Environments
-## Why Conda environments exst
-The term **environment** in computing refers to the collection of hardware and software. 
+## What are environments
+The term **environment** in computing refers to the collection of hardware and software avaiable to a running system.
 
-Your computer's available CPU resources, RAM, etc, and the software you've installed, their versions, and all of their dependencies (software tools that other software needs to run) create an **environment** in which computational tasks run.
+Your computer's available CPU resources, RAM, etc, and the software you've installed, their versions, and all of their dependencies (software tools that other software needs to use in order to run) comprise an **environment** in which computational tasks are performed.
 
-Software often depends on specific versions of their dependencies. In a perfect world, all software updates would be backwards compatible with all previous versions. Most systems handle this with package managers that install our software, ensuring that each program can access the correct version of its dependencies, and they stay out of eachother's way. 
+## What is Conda
+Conda is an "environment manager". It creates, modifies, exports, and imports software-implemented representations of separately isolated environments ("virtual environments").
 
-When we are programming our own software, or running programs that are not installed through a package manager, we need to be more aware of our environments. If we are going to run our software on a system with a different environment, the software and versions of that system's environment should match the dependencies our software was developed for.
+## Why do we need an environment manager
+Programs can have version-sensitive dependencies, might require detailed configuration to get working in a particular way, or might have compatibility issues with other programs.
 
-Conda uses virtual environments, isolated environments which are created and managed by software, which allow us to keep software dependencies separate from each other. We can also use Conda to recreate a different environment, or export the environment our software is developed in. This way we can ensure that our software will run on a variety of computers with different systems and environments of their own.
+Conda allows us to install and configure our software, and its dependencies, in an isolated environment that can be exported for reproducibility. This way, we can ensure that our software will have the intended dependencies and library versions available, will be correctly configured, and will behave consistently without causing dependency conflicts with other software on different machines. 
 
+Further, Conda allows us to roll-back changes we make to the environment in case we install something that has unintended consequences to our software or changes our configurations.
