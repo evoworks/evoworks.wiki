@@ -1,12 +1,20 @@
 # Intro to Awarnach
 ## Why clusters exist
-Imagine that you need to run a program, but it takes a very long time to run. Worse off, every time you run it, your computer gets very slow. This probably means your computer is running out of resources; namely, RAM for temporary storage of information that is important for programs that are running, and CPU cores that receive and execute instructions from information stored in the RAM. When these resources are used up, your programs start getting in each other's way.
+Computers have a finite amount of resources to perform the calculations that make programs run.
 
-Instructions from one program might not be able to access a CPU core to be executed immediately when it is needed because all the cores are busy processing something else, or important information might not be able to fit on the RAM, and gets moved to slower-access storage, meaning it takes longer for information to reach a CPU core. 
+RAM is required for temporary storage of information that programs need fast access to, while CPU cores perform the work of executing instructions and making calculations.
 
-The problem is clear. You need more computational resources to run this program. Imagine if you could somehow plug your struggling 4-core 16GB RAM computer into your friend's old 2-core 4GB RAM laptop, and suddenly have 6 cores and 20GB RAM at your disposal! 
+When the programs running on a computer need more of these resources than the system has access to, the system will get slow, or in worst cases, programs may start to crash.
 
-Now imagine this idea with bigger computers, and more of them. This is the motivation behind a computer cluster, and Awarnach is a computer cluster.
+This is because instructions from a program might not be able to access a CPU core to be executed in time because all cores are busy processing something else, or there is no RAM available to store the required information, meaning it has to be retrieved from slower hard drive memory. This hard drive memory is referred to as "swap memory", and comes from a portion of your hard drive space that is reserved as a "swap partition". 
+
+Cluster have many advantages.
+
+1) By pooling resources from multiple interconnected systems (nodes), we can access more resources.
+2) Cluster resources can be scaled by adding additional nodes instead of needing to upgrade existing hardware.
+3) Clusters can balance resource demands between its nodes to prevent bottlenecks.
+4) Clusters are typically stable. They run reliably 24/7, so are suitable for processing long jobs.
+5) Clusters have built-in redundancies to mitigate the likelihood of data loss or disruption in the event of a hardware failure.
 
 ## How it Works
 When we connect to Awarnach, we are connecting to a "head node". A computer which handles user activity on the cluster. It is through the head node that we can send instructions through a network traffic controller, to instruct the compute nodes.
